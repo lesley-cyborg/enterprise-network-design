@@ -1,0 +1,1 @@
+For server dhcp & dns configurations check screenshots/server-dhcp-settings.png & server-dns-settings.png
