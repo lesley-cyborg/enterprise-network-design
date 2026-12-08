@@ -1,0 +1,22 @@
+R1> enable
+R1# configure terminal
+
+! Create the Guest Isolation ACL
+R1(config)# access-list 100 deny ip 192.168.40.0 0.0.0.255 192.168.0.0 0.0.255.255
+R1(config)# access-list 100 permit ip 192.168.40.0 0.0.0.255 any
+
+! Create the Finance Protection ACL
+R1(config)# access-list 110 deny ip any 192.168.20.0 0.0.0.255
+R1(config)# access-list 110 permit ip any any
+
+! Apply them INBOUND at the source
+R1(config)# interface GigabitEthernet0/0.40
+R1(config-subif)# ip access-group 100 in
+R1(config-subif)# exit
+
+R1(config)# interface GigabitEthernet0/0.10
+R1(config-subif)# ip access-group 110 in
+R1(config-subif)# exit
+
+R1(config)# end
+R1# write memory

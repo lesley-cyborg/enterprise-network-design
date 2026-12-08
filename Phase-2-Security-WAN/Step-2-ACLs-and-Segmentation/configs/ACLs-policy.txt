@@ -1,0 +1,15 @@
+📋 The Security Policy
+
+Before we configure anything, here are the rules our network must enforce:
+
+Guest Isolation (VLAN 40): Guests can access the Internet, but they cannot access any internal company resources (Staff, Finance, Servers, or Management).
+Finance Protection (VLAN 20): The Finance department handles sensitive data. Only the Management VLAN (99) is allowed to initiate connections to Finance. Everyone else (Staff, Guests, Servers) is blocked.
+Implicit Deny: Any traffic not explicitly permitted by the rules above is dropped.
+
+Now that the ACLs are in the right place, let's test them.
+Test 1 (Management to Finance): Open PC4 (VLAN 99) and ping PC2 (ping 192.168.20.3).
+Result: Should SUCCEED. (Because Management is not blocked by ACL 110).
+Test 2 (Staff to Finance): Open PC0 (VLAN 10) and ping PC2 (ping 192.168.20.3).
+Result: Should FAIL. (Because ACL 110 blocks Staff from reaching Finance).
+Test 3 (Guest to Internet): Open PC3 (VLAN 40) and ping 8.8.8.8.
+Result: Should SUCCEED. (Because ACL 100 allows Guest to go to any external IP).
