@@ -1,0 +1,38 @@
+!
+hostname SW-A1
+!
+! --- EXISTING VLANs & ACCESS PORTS ---
+vlan 10
+ name Staff
+vlan 20
+ name Finance
+vlan 30
+ name Servers
+vlan 99
+ name Management
+!
+interface range FastEthernet0/1 - 5
+ switchport mode access
+ switchport access vlan 10
+!
+interface range FastEthernet0/6 - 10
+ switchport mode access
+ switchport access vlan 20
+!
+interface range FastEthernet0/11 - 15
+ switchport mode access
+ switchport access vlan 30
+!
+interface range FastEthernet0/16 - 20
+ switchport mode access
+ switchport access vlan 99
+!
+! --- EXISTING TRUNK ---
+interface GigabitEthernet0/1
+ switchport mode trunk
+!
+! --- PHASE 4 ADDITIONS: Dual-Home Trunk to SW-CORE-2 ---
+interface GigabitEthernet0/2
+ switchport mode trunk
+!
+end

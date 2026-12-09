@@ -1,0 +1,52 @@
+!
+hostname SW-CORE
+!
+! --- EXISTING VLANs ---
+vlan 10
+ name Staff
+vlan 20
+ name Finance
+vlan 30
+ name Servers
+vlan 40
+ name Guest
+vlan 99
+ name Management
+!
+! --- EXISTING TRUNKS (Router & Access Switches) ---
+interface GigabitEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+!
+interface FastEthernet0/23
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+!
+interface FastEthernet0/24
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+!
+! --- PHASE 4 ADDITIONS: EtherChannel & STP ---
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+!
+interface FastEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+ channel-group 1 mode active
+!
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30,40,99
+ channel-group 1 mode active
+!
+spanning-tree vlan 10,20,30,40,99 root primary
+!
+end
