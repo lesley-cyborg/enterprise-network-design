@@ -1,0 +1,17 @@
+Configuring OSPF on R-Francistown
+
+
+R-Francistown> enable
+R-Francistown# configure terminal
+
+R-Francistown(config)# router ospf 1
+R-Francistown(config-router)# router-id 2.2.2.2
+
+! Advertise the Branch LAN
+R-Francistown(config-router)# network 192.168.50.0 0.0.0.255 area 0
+
+! Advertise the WAN Link to HQ
+R-Francistown(config-router)# network 10.1.1.0 0.0.0.3 area 0
+
+R-Francistown(config-router)# end
+R-Francistown# write memory

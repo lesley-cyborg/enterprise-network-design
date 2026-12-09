@@ -1,0 +1,17 @@
+Configuring OSPF on R-Maun
+
+
+R-Maun> enable
+R-Maun# configure terminal
+
+R-Maun(config)# router ospf 1
+R-Maun(config-router)# router-id 3.3.3.3
+
+! Advertise the Branch LAN
+R-Maun(config-router)# network 192.168.60.0 0.0.0.255 area 0
+
+! Advertise the WAN Link to HQ
+R-Maun(config-router)# network 10.1.2.0 0.0.0.3 area 0
+
+R-Maun(config-router)# end
+R-Maun# write memory

@@ -1,0 +1,28 @@
+ enable
+ configure terminal
+ hostname SW-Maun
+
+ vlan 60
+ name Maun_Staff
+ exit
+
+ interface range FastEthernet0/1 - 5
+ switchport mode access
+ switchport access vlan 60
+ no shutdown
+ exit
+
+ interface FastEthernet0/24
+ switchport mode access
+ switchport access vlan 60
+ no shutdown
+ exit
+
+! Configure the actual port the switch is plugged into
+ interface GigabitEthernet0/1
+ ip address 192.168.60.1 255.255.255.0
+ no shutdown
+ exit
+
+ end
+ write memory

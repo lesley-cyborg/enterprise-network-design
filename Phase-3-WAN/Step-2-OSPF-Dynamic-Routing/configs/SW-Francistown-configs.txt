@@ -1,0 +1,31 @@
+
+enable
+config t
+hostname SW-Francistown	
+vlan 50
+name Francistown_Staff
+exit
+
+interface range Fastethernet0/1 - 5
+switchport mode access
+switchport access vlan 50
+no shutdown
+exit
+
+
+interface range Fastethernet0/24
+switchport mode access
+switchport access vlan 50
+no shutdown
+exit
+
+! Configure the actual port the switch is plugged into
+ interface GigabitEthernet0/1
+ ip address 192.168.60.1 255.255.255.0
+ no shutdown
+ exit
+
+end
+
+write memory
+
