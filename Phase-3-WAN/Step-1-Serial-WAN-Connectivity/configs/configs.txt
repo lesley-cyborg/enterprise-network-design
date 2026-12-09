@@ -1,0 +1,80 @@
+R1-Gaborone HQ: 
+
+enable
+configure terminal
+
+! Link to Francistown
+interface Serial0/0/0
+ip address 10.1.1.1 255.255.255.252
+clock rate 64000
+no shutdown
+exit
+
+! Link to Maun
+interface Serial0/0/1
+ip address 10.1.2.1 255.255.255.252
+clock rate 64000
+no shutdown
+exit
+
+end
+write memory
+
+On R-Francistown:
+
+ enable
+ configure terminal
+ hostname R-Francistown
+
+ interface Serial0/0/0
+ ip address 10.1.1.2 255.255.255.252
+ no shutdown
+ exit
+
+ end
+ write memory
+
+On R-Maun:
+
+ enable
+ configure terminal
+ hostname R-Maun
+
+ interface Serial0/0/0
+ ip address 10.1.2.2 255.255.255.252
+ no shutdown
+ exit
+
+ end
+ write memory
+
+
+Step 4: Configure the LAN Interfaces for the Branches
+
+We also need to set up the local LAN gateways for the new branches so their PCs have a place to send traffic.
+
+On R-Francistown (LAN):
+
+ configure terminal
+ interface GigabitEthernet0/0
+ ip address 192.168.50.1 255.255.255.0
+ no shutdown
+ exit
+
+On R-Maun (LAN):
+
+ configure terminal
+ interface GigabitEthernet0/0
+ ip address 192.168.60.1 255.255.255.0
+ no shutdown
+ exit
+
+Step 5: The Ultimate WAN Test
+
+Let's prove the physical WAN links are up.
+
+R1 ping 10.1.1.2
+R1 ping 10.1.2.2
+
+
+Designed a multi-site WAN topology utilizing Serial leased-line connections between the HQ and branch offices, configured with /30 subnetting to conserve IP space.
