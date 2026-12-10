@@ -46,14 +46,14 @@ Each phase is broken down into modular steps. Inside each step folder, you will 
 ```mermaid
 graph TD
     %% ISP Edge
-    subgraph ISP Edge "Internet"
+    subgraph ISP Edge Internet
         ISP_R1["ISP-R1<br/>(Public Edge)"]
         Server_ISP["Server-ISP<br/>8.8.8.8"]
         ISP_R1 ---|"Gi0/1<br/>8.8.8.0/24"| Server_ISP
     end
 
     %% HQ Gaborone
-    subgraph Gaborone HQ "Metro Ethernet"
+    subgraph Gaborone HQ Metro Ethernet
         R1["R1<br/>(Cisco 2911)<br/>Router-on-a-Stick<br/>NAT/ACLs/OSPF"]
         
         subgraph Core Layer "MAN Ring"
