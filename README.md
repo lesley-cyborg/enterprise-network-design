@@ -56,7 +56,7 @@ graph TD
     subgraph Gaborone HQ Metro Ethernet
         R1["R1<br/>(Cisco 2911)<br/>Router-on-a-Stick<br/>NAT/ACLs/OSPF"]
         
-        subgraph Core Layer "MAN Ring"
+        subgraph Core Layer MAN Ring
             SW_CORE["SW-CORE<br/>(3560)<br/>STP Root Primary"]
             SW_CORE_2["SW-CORE-2<br/>(3560)<br/>STP Root Secondary"]
         end
