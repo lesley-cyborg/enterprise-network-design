@@ -12,35 +12,36 @@ This repository documents the end-to-end design, configuration, security, and tr
 
 
 ## 🚀 Project Roadmap (Completed)
-    - [x] **Phase 1: Office LAN** - VLAN segmentation, 802.1Q Trunking, Router-on-a-Stick, and Inter-VLAN Routing.
-    - [x] **Phase 2: Services & Edge Security** - Centralized DHCP/DNS, NAT/PAT for internet access, and Extended ACLs for departmental segmentation.
-    - [x] **Phase 3: WAN Implementation** - Multi-site connectivity (Gaborone HQ, Francistown, Maun) using Serial leased lines and OSPF dynamic routing.
-    - [x] **Phase 4: Metro Ethernet (MAN)** - Core redundancy using LACP EtherChannel and Rapid-PVST  +, validated by live cable-cut failover tests.
-    - [x] **Phase 5: Hardening & Capstone** - Port Security, SSH management plane security, and systematic troubleshooting of simulated enterprise outages.
+- [x] **Phase 1: Office LAN** - VLAN segmentation, 802.1Q Trunking, Router-on-a-Stick, and Inter-VLAN Routing.
+- [x] **Phase 2: Services & Edge Security** - Centralized DHCP/DNS, NAT/PAT for internet access, and Extended ACLs for departmental segmentation.
+- [x] **Phase 3: WAN Implementation** - Multi-site connectivity (Gaborone HQ, Francistown, Maun) using Serial leased lines and OSPF dynamic routing.
+- [x] **Phase 4: Metro Ethernet (MAN)** - Core redundancy using LACP EtherChannel and Rapid-PVST  +, validated by live cable-cut failover tests.
+- [x] **Phase 5: Hardening & Capstone** - Port Security, SSH management plane security, and systematic troubleshooting of simulated enterprise outages.
 
 ## 🏆 Key Achievements
-    - **High Availability:** Designed a Layer-2 Metro Ring that self-heals during link failures, achieving sub-second failover via EtherChannel and STP.
-    - **Security First:** Enforced strict network segmentation (Guest isolation, Finance protection) and secured the management plane against unauthorized access.
-    - **Real-World Troubleshooting:** Diagnosed and resolved complex Layer 2/3 outages (DHCP failures, ACL misconfigurations, routing blackholes) using a "divide and conquer" methodology.
+- **High Availability:** Designed a Layer-2 Metro Ring that self-heals during link failures, achieving sub-second failover via EtherChannel and STP.
+- **Security First:** Enforced strict network segmentation (Guest isolation, Finance protection) and secured the management plane against unauthorized access.
+- **Real-World Troubleshooting:** Diagnosed and resolved complex Layer 2/3 outages (DHCP failures, ACL misconfigurations, routing blackholes) using a "divide and conquer" methodology.
 
 ## 🛠️ Tech Stack & Tools
-    - **Simulation:** Cisco Packet Tracer
-    - **Hardware Models:** Cisco 2911 (Routers), Cisco 3560 Multilayer (Core), Cisco 2960 (Access)
-    - **Routing/Switching:** Cisco IOS, OSPFv2, 802.1Q, EtherChannel (LACP), Rapid-PVST+
-    - **Security & Services:** NAT/PAT, Extended ACLs, Port Security, SSH, DHCP, DNS
+- **Simulation:** Cisco Packet Tracer
+- **Hardware Models:** Cisco 2911 (Routers), Cisco 3560 Multilayer (Core), Cisco 2960 (Access)
+- **Routing/Switching:** Cisco IOS, OSPFv2, 802.1Q, EtherChannel (LACP), Rapid-PVST+
+- **Security & Services:** NAT/PAT, Extended ACLs, Port Security, SSH, DHCP, DNS
 
 ## 📂 Repository Structure
-    Each phase is broken down into modular steps. Inside each step folder, you will find:
-    - `README.md`: Detailed documentation, IP schemas, Mermaid topology diagrams, and design decisions.
-    - `configs/`: Exported, annotated Cisco IOS running-configurations.
-    - `topology/`: The `.pkt` (Packet Tracer) files.
-    - `screenshots/`: Visual verification of the topology, routing tables, and successful ping/failover tests.
+Each phase is broken down into modular steps. Inside each step folder, you will find:
+- `README.md`: Detailed documentation, IP schemas, Mermaid topology diagrams, and design decisions.
+- `configs/`: Exported, annotated Cisco IOS running-configurations.
+- `topology/`: The `.pkt` (Packet Tracer) files.
+- `screenshots/`: Visual verification of the topology, routing tables, and successful ping/failover tests.
 
 ---
 *Built as a comprehensive portfolio project to demonstrate enterprise-grade networking competencies.
 
 
 ## 🗺️ Overall Network Topology
+
 
 ```mermaid
 graph TD
